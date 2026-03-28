@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <title>Products - Junkman AutoParts</title>
+    
+    <style>
+        /* =========================================
+           GLOBAL STYLES
+        ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-image: url('Assets/7064418.png');
+            background-position: center;
+            background-attachment: fixed;
+            background-size: cover;
+            background-repeat: no-repeat;
+            font-family: Arial, sans-serif;
+            background-color: #000;
+            color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* =========================================
+           HEADER & BRANDING
+        ========================================= */
+        header {
+            background-color: #111;
+            padding: 5px;
+            border-bottom: 1px solid rgb(255, 0, 0);
+            display: flex;
+        }
+
+        header a {
+            color: rgb(255, 0, 0);
+            text-align: right;
+            margin-top: 100px;
+            margin-left: 210px;
+            font-size: 50px;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 3px;
+            text-shadow: 0 8px 15px rgba(0, 0, 0, 0.7);
+            text-decoration: none;
+        }
+
+        header img {
+            margin-left: 200px;
+            margin-top: 20px;
+            width: 200px;
+            height: 200px;
+        }
+
+        /* =========================================
+           NAVIGATION & CART BUTTON
+        ========================================= */
+        nav {
+            text-align: left;
+            padding: 10px;
+            margin-left: 300px;
+            background-color: black;
+            display: flex;
+        }
+
+        .nav {
+            background: #000000;
+            border-bottom: 1px solid red;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        nav a:hover {
+            color: red;
+        }
+
+        nav button {
+            margin-top: 5px;
+            margin-left: 950px;
+            background-color: #000000;
+            border: 1px none red;
+            color: rgb(160, 160, 160);
+            padding: 10px 15px;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        nav button:hover {
+            color: red;
+            text-shadow: 0 0 8px red;
+            transform: scale(1.25);
+        }
+
+        /* =========================================
+           PRODUCT GRID LAYOUT
+        ========================================= */
+        main {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h2 {
+            font-size: 60px;
+            font-family: 'Orbitron', sans-serif;
+            color: rgb(160, 160, 160);
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            margin-bottom: 30px;
+        }
+
+        #product-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .product {
+            background-color: rgba(17, 17, 17, 0.9);
+            border: 2px solid rgb(160, 160, 160);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product:hover {
+            border-color: red;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.2);
+        }
+
+        .product img {
+            width: 100%;
+            max-height: 140px;
+            height: auto;
+            object-fit: contain;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .product h3 {
+            color: red;
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+
+        .product p {
+            font-size: 0.9rem;
+            color: #bbb;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            color: white;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .add-btn {
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background-color: white;
+            color: red;
+        }
+
+        /* =========================================
+           FOOTER SECTION
+        ========================================= */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 2px solid red;
+            margin-top: 50px;
+            background-color: #0a0a0a;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .footer-address {
+            color: #888;
+            font-size: 0.9rem;
+            margin: 10px 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .footer-address i {
+            color: red;
+            margin-right: 8px;
+        }
+
+        .social-icons {
+            margin: 20px 0;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 24px;
+            margin: 0 15px;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: red;
+            text-shadow: 0 0 10px red;
+            transform: translateY(-3px);
+            display: inline-block;
+        }
+
+        /* =========================================
+           RESPONSIVE DESIGN
+        ========================================= */
+        @media (max-width: 768px) {
+            header h1 { font-size: 35px; }
+            #product-list { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <img src="Assets/Vector_Silhouette_Auto_Repair_Car_Service_Logo-removebg-preview.png" alt="Logo">
+        <a href="index.html">Junkman AutoParts</a>
+    </header>
+
+    <nav>
+        <button onclick="goToCart()" style="font-size:24px">
+            <i class="fa fa-shopping-cart"></i> <span id="cart-count">0</span>
+        </button>
+    </nav>
+
+    <main>
+        <h2 id="page-title">Available Parts</h2>
+        <div id="product-list"></div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 Junkman AutoParts</p>
+            <p class="footer-address">
+                <i class="fa fa-map-marker"></i> 123 Drift Circuit Blvd, Kingston, Jamaica
+            </p>
+            <div class="social-icons">
+                <a href="#"><i class="fa fa-facebook"></i></a>
+                <a href="#"><i class="fa fa-instagram"></i></a>
+                <a href="#"><i class="fa fa-twitter"></i></a>
+                <a href="#"><i class="fa fa-youtube-play"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Search Filters
+        localStorage.setItem("searchBrand", "");
+        localStorage.setItem("searchModel", "");
+
+        // Product Catalog
+        const products = [
+            { name: "Piston", price: 120, category: "engine", brand: "Toyota", model: "Supra", img: "Assets/pngtree-engine-piston-part-png-image_10495226.png" },
+            { name: "Turbo Kit", price: 800, category: "engine", brand: "Toyota", model: "Supra", img: "Assets/10972.png" },
+            { name: "Brake Pads", price: 60, category: "service", brand: "Toyota", model: "Corolla", img: "Assets/a-set-of-brake-pads-isolated-on-a-transparent-background-png.png" },
+            { name: "Oil Pump", price: 90, category: "engine", brand: "Toyota", model: "Corolla", img: "Assets/Bombas-de-Aceite.png" },
+            { name: "Alternator", price: 150, category: "electrical", brand: "Toyota", model: "Camry", img: "Assets/575-5756193_18si-sprinter-mount-alternator-alternator-png.png" },
+            { name: "Camshaft", price: 250, category: "engine", brand: "Nissan", model: "Skyline", img: "Assets/pngtree-close-up-of-a-metallic-camshaft-with-gear-png-image_18382615.webp" },
+            { name: "Crankshaft", price: 400, category: "engine", brand: "Nissan", model: "Skyline", img: "Assets/pngtree-crankshaft-industry-part-cycle-png-image_10100983.png" },
+            { name: "Fuel Pump", price: 130, category: "service", brand: "Nissan", model: "350Z", img: "Assets/car-van-fuel-pump-repairs-replacement-1.png" },
+            { name: "Suspension Kit", price: 500, category: "suspension", brand: "Nissan", model: "Silvia", img: "Assets/pngtree-realistic-pair-of-red-and-silver-motorcycle-shock-absorbers-on-white-png-image_16769597.webp" },
+            { name: "Radiator", price: 200, category: "engine", brand: "Nissan", model: "Altima", img: "Assets/pngtree-home-heater-radiator-for-space-heating-png-image_11673066.png" },
+            { name: "Piston Kit", price: 110, category: "engine", brand: "Honda", model: "Civic", img: "Assets/pngtree-engine-piston-part-png-image_10495226.png" },
+            { name: "Clutch Kit", price: 300, category: "transmission", brand: "Honda", model: "Civic", img: "Assets/pngtree-car-clutch-system-components-png-image_15823587.png" },
+            { name: "Alternator", price: 140, category: "electrical", brand: "Honda", model: "Accord", img: "Assets/575-5756193_18si-sprinter-mount-alternator-alternator-png.png" },
+            { name: "Shock Absorber", price: 95, category: "suspension", brand: "Honda", model: "CR-V", img: "Assets/pngtree-realistic-pair-of-red-and-silver-motorcycle-shock-absorbers-on-white-png-image_16769597.webp" },
+            { name: "Brake Pads", price: 70, category: "service", brand: "Honda", model: "Integra", img: "Assets/a-set-of-brake-pads-isolated-on-a-transparent-background-png.png" },
+            { name: "Turbo Kit", price: 750, category: "engine", brand: "Subaru", model: "WRX", img: "Assets/10972.png" },
+            { name: "Intercooler", price: 300, category: "engine", brand: "Subaru", model: "WRX", img: "Assets/pngtree-car-intercooler-on-white-background-png-image_17333037.webp" },
+            { name: "Head Gasket", price: 200, category: "engine", brand: "Subaru", model: "Impreza", img: "Assets/pngtree-head-gasket-part-png-image_10048713.png" },
+            { name: "Oil Pump", price: 100, category: "engine", brand: "Subaru", model: "Forester", img: "Assets/Bombas-de-Aceite.png" },
+            { name: "Radiator", price: 210, category: "engine", brand: "Subaru", model: "Legacy", img: "Assets/pngtree-home-heater-radiator-for-space-heating-png-image_11673066.png" },
+            { name: "Turbo Kit", price: 780, category: "engine", brand: "Mitsubishi", model: "Lancer Evo", img: "Assets/10972.png" },
+            { name: "Fuel Injectors", price: 220, category: "engine", brand: "Mitsubishi", model: "Lancer Evo", img: "Assets/pngtree-precision-fuel-injector-isolated-on-white-background-ideal-for-efficient-engine-png-image_14114499.png" },
+            { name: "Alternator", price: 135, category: "electrical", brand: "Mitsubishi", model: "Outlander", img: "Assets/575-5756193_18si-sprinter-mount-alternator-alternator-png.png" },
+            { name: "Brake Pads", price: 65, category: "service", brand: "Mitsubishi", model: "Mirage", img: "Assets/a-set-of-brake-pads-isolated-on-a-transparent-background-png.png" },
+            { name: "Suspension Kit", price: 480, category: "suspension", brand: "Mitsubishi", model: "Eclipse", img: "Assets/pngtree-realistic-pair-of-red-and-silver-motorcycle-shock-absorbers-on-white-png-image_16769597.webp" },
+            { name: "Nismo LMGT4 Wheels", price: 2800, category: "body", brand: "Nissan", model: "Skyline R34", img: "Assets/ai-generated-car-rim-with-transparent-background-png.png" },
+            { name: "GReddy Intercooler Kit", price: 950, category: "engine", brand: "Nissan", model: "Silvia S14", img: "Assets/pngtree-car-intercooler-on-white-background-png-image_17333037.webp" },
+            { name: "Tomei Powered Poncams", price: 580, category: "engine", brand: "Nissan", model: "180SX", img: "Assets/pngtree-close-up-of-a-metallic-camshaft-with-gear-png-image_18382615.webp" },
+            { name: "HKS Hi-Power Exhaust", price: 720, category: "engine", brand: "Nissan", model: "350Z", img: "Assets/pngtree-stainless-steel-exhaust-system-perfect-for-efficient-flow-and-vehicle-noise-png-image_14114492.png" },
+            { name: "Splitfire Ignition Coils", price: 450, category: "electrical", brand: "Nissan", model: "Skyline R33", img: "Assets/SA41-1485461508913.png" },
+            { name: "V160 Transmission Mount", price: 120, category: "transmission", brand: "Toyota", model: "Supra", img: "Assets/Vibracoustic_CV_Transmission_Mount_stage-e1581686723740-11.webp" },
+            { name: "GReddy T88 Turbo Kit", price: 3200, category: "engine", brand: "Toyota", model: "Supra", img: "Assets/10972.png" },
+            { name: "Techno Toy Tuning Coilovers", price: 1100, category: "suspension", brand: "Toyota", model: "AE86", img: "Assets/pngtree-realistic-pair-of-red-and-silver-motorcycle-shock-absorbers-on-white-png-image_16769597.webp" },
+            { name: "KoyoRad Aluminum Radiator", price: 350, category: "engine", brand: "Toyota", model: "MR2", img: "Assets/pngtree-home-heater-radiator-for-space-heating-png-image_11673066.png" },
+        ];
+
+        const container = document.getElementById("product-list");
+
+        // Get Filter State
+        let selectedCategory = localStorage.getItem("selectedCategory");
+        let searchBrand = localStorage.getItem("searchBrand");
+        let searchModel = localStorage.getItem("searchModel");
+
+        // Application Filter Logic
+        let filtered = products.filter(p => {
+            if (selectedCategory && p.category !== selectedCategory) return false;
+            if (searchBrand && p.brand.toLowerCase() !== searchBrand.toLowerCase()) return false;
+            if (searchModel && p.model.toLowerCase() !== searchModel.toLowerCase()) return false;
+            return true;
+        });
+
+        // Dynamic Page Title
+        if (selectedCategory) {
+            document.getElementById("page-title").innerText = selectedCategory.toUpperCase() + " PARTS";
+        }
+
+        // Render Results
+        if (filtered.length === 0) {
+            container.innerHTML = "<p style='grid-column: 1/-1;'>No parts found for your search.</p>";
+        } else {
+            filtered.forEach(p => {
+                container.innerHTML += `
+                    <div class="product">
+                        <img src="${p.img}" onerror="this.src='https://via.placeholder.com/200?text=No+Image'">
+                        <div>
+                            <h3>${p.name}</h3>
+                            <p>${p.brand} ${p.model} (${p.category})</p>
+                        </div>
+                        <div class="price">$${p.price}</div>
+                        <button class="add-btn" onclick="addToCart('${p.name}', ${p.price})">Add to Cart</button>
+                    </div>
+                `;
+            });
+        }
+
+        // Shopping Cart Logic
+        function addToCart(name, price) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let existingItem = cart.find(item => item.name === name);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+            alert(name + " added to cart!");
+            updateCartCount();
+        }
+
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let totalItems = 0;
+            cart.forEach(item => {
+                totalItems += item.quantity;
+            });
+            document.getElementById("cart-count").textContent = totalItems;
+        }
+
+        // Initialization
+        updateCartCount();
+        localStorage.removeItem("selectedCategory");
+
+        function goToCart() {
+            window.location.href = "cartpage.html";
+        }
+    </script>
+
+</body>
+</html>

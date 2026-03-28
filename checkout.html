@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <title>Checkout - Junkman AutoParts</title>
+    
+    <style>
+        /* =========================================
+           GLOBAL STYLES
+        ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #121212; 
+            color: #fff; 
+            text-align: center; 
+            padding-bottom: 50px;
+        }
+
+        /* =========================================
+           HEADER & BRANDING
+        ========================================= */
+        header {
+            background-color: #111;
+            padding: 5px;
+            border-bottom: 1px solid rgb(255, 0, 0);
+            box-shadow: 0 10px 20px 15px rgba(0, 0, 0, 0.7);
+            display: flex;
+        }
+
+        header a {
+            color: rgb(255, 0, 0);
+            text-align: right;
+            margin-top: 100px;
+            margin-left: 210px;
+            font-size: 50px;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 3px;
+            text-decoration: none;
+        }
+
+        header a:hover {
+            color: #b30000;
+        }
+
+        header img {
+            margin-left: 200px;
+            margin-top: 20px;
+        }
+
+        /* =========================================
+           CHECKOUT FORM STYLING
+        ========================================= */
+        h1.page-title {
+            margin: 40px 0 20px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .checkout-container {
+            background: #1e1e1e;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+            border-top: 4px solid red;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: #bbb;
+        }
+
+        input { 
+            width: 100%; 
+            padding: 12px; 
+            margin-bottom: 20px; 
+            background: #2a2a2a;
+            border: 1px solid #444;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: red;
+        }
+
+        input[readonly] {
+            background: #121212;
+            color: red;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border: none;
+            text-align: center;
+        }
+
+        /* =========================================
+           BUTTON STYLES
+        ========================================= */
+        .btn-confirm { 
+            background: red; 
+            color: white; 
+            border: none;
+            padding: 15px; 
+            width: 100%; 
+            font-size: 1.1rem; 
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn-confirm:hover { 
+            background: #b30000; 
+            transform: translateY(-2px);
+        }
+
+        .btn-cancel { 
+            background: transparent; 
+            color: #888; 
+            border: none;
+            margin-top: 15px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-decoration: underline;
+        }
+
+        .btn-cancel:hover {
+            color: #fff;
+        }
+
+        /* =========================================
+           FOOTER SECTION
+        ========================================= */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 2px solid red;
+            margin-top: 70px;
+            margin-bottom: -100px;
+            background-color: #0a0a0a; 
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .footer-address {
+            color: #888;
+            font-size: 0.9rem;
+            margin: 10px 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .footer-address i {
+            color: red;
+            margin-right: 8px;
+        }
+
+        .social-icons {
+            margin: 20px 0;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 24px;
+            margin: 0 15px;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: red;
+            text-shadow: 0 0 10px red;
+            transform: translateY(-3px);
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <img src="Assets/Vector_Silhouette_Auto_Repair_Car_Service_Logo-removebg-preview.png" alt="Logo" width="200px" height="200px">
+        <a href="index.html">Junkman AutoParts</a>
+    </header>
+
+    <h1 class="page-title">💳 Checkout</h1>
+
+    <div class="checkout-container">
+        <form id="checkout-form">
+            <label for="cust-name">Shipping To:</label>
+            <input type="text" id="cust-name" placeholder="Full Name" required>
+            
+            <label for="address">Address:</label>
+            <input type="text" id="address" placeholder="123 Street, City, Country" required>
+            
+            <label>Total Amount Due (Incl. Tax):</label>
+            <input type="text" id="total-amount" readonly>
+
+            <button type="submit" class="btn-confirm">Place Your Order</button>
+            <button type="button" class="btn-cancel" onclick="window.location.href='cartpage.html'">Return to Cart</button>
+        </form>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 Junkman AutoParts</p>
+            <p class="footer-address">
+                <i class="fa fa-map-marker"></i> 123 Drift Circuit Blvd, Kingston, Jamaica
+            </p>
+            <div class="social-icons">
+                <a href="#"><i class="fa fa-facebook"></i></a>
+                <a href="#"><i class="fa fa-instagram"></i></a>
+                <a href="#"><i class="fa fa-twitter"></i></a>
+                <a href="#"><i class="fa fa-youtube-play"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        // Safety Check: Redirect if cart is empty
+        if (cart.length === 0) {
+            alert("Your cart is empty!");
+            window.location.href = "products.html";
+        }
+
+        // Calculate Totals
+        let subtotal = 0;
+        cart.forEach(item => subtotal += item.price * item.quantity);
+
+        let tax = subtotal * 0.15;
+        let total = subtotal + tax;
+
+        // Display Total in Read-Only Field
+        document.getElementById("total-amount").value = "$" + total.toFixed(2);
+
+        // Form Submission Logic
+        document.getElementById("checkout-form").addEventListener("submit", function(e){
+            e.preventDefault();
+
+            const name = document.getElementById("cust-name").value;
+            const address = document.getElementById("address").value;
+
+            // Generate and Save Session-Based Invoice Details
+            localStorage.setItem("invoiceCustomer", name);
+            localStorage.setItem("invoiceAddress", address);
+            localStorage.setItem("orderID", "ORD-" + Math.floor(Math.random()*1000000));
+
+            // Proceed to Invoice Page
+            window.location.href = "invoice.html";
+        });
+    </script>
+</body>
+</html>

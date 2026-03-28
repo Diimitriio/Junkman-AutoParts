@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <title>Register - Junkman AutoParts</title>
+
+    <style>
+        /* =========================================
+           GLOBAL STYLES
+        ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-image: url('Assets/supra-drift.avif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            font-family: Arial, sans-serif;
+            background-color: #000;
+            color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* =========================================
+           HEADER & BRANDING
+        ========================================= */
+        header {
+            background-color: #111;
+            padding: 5px;
+            border-bottom: 1px solid rgb(255, 0, 0);
+            box-shadow: 0 10px 20px 15px rgba(0, 0, 0, 0.7);
+            display: flex;
+        }
+
+        header h1 {
+            color: rgb(255, 0, 0);
+            text-align: right;
+            margin-top: 100px;
+            margin-left: 210px;
+            font-size: 50px;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 3px;
+            text-shadow: 0 8px 15px rgba(0, 0, 0, 0.7);
+        }
+
+        header img {
+            margin-left: 200px;
+            margin-top: 20px;
+        }
+
+        /* =========================================
+           MAIN REGISTRATION SECTION
+        ========================================= */
+        main {
+            padding: 80px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: rgba(17, 17, 17, 0.9);
+            min-height: 900px;
+        }
+
+        h2 {
+            color: rgb(189, 189, 189);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        /* =========================================
+           FORM STYLING
+        ========================================= */
+        form {
+            background-color: rgba(17, 17, 17, 0.15);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            margin: auto;
+            border: 2px solid rgb(162, 162, 162);
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.2);
+            margin-top: 30px;
+        }
+
+        form h2 {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        form label {
+            display: block;
+            margin-top: 15px;
+            color: rgb(189, 189, 189);
+            font-weight: bold;
+            font-size: 1.1rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        form input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid rgb(189, 189, 189);
+            background-color: #222;
+            color: white;
+            border-radius: 30px;
+        }
+
+        form button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 30px;
+            background-color: red;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        form button:hover {
+            background-color: white;
+            color: red;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* =========================================
+           FOOTER SECTION
+        ========================================= */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 2px solid red;
+            background-color: #0a0a0a;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .footer-address {
+            color: #888;
+            font-size: 0.9rem;
+            margin: 10px 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .footer-address i {
+            color: red;
+            margin-right: 8px;
+        }
+
+        .social-icons {
+            margin: 20px 0;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 24px;
+            margin: 0 15px;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: red;
+            text-shadow: 0 0 10px red;
+            transform: translateY(-3px);
+            display: inline-block;
+        }
+
+        /* =========================================
+           RESPONSIVE DESIGN
+        ========================================= */
+        @media (max-width: 768px) {
+            header h1 { font-size: 35px; }
+            form { width: 95%; padding: 20px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <img src="Assets/Vector_Silhouette_Auto_Repair_Car_Service_Logo-removebg-preview.png" alt="Logo" width="200px" height="200px">
+        <h1>Junkman AutoParts</h1>
+    </header>
+
+    <main>
+        <form id="registerForm">
+            <h2>Create Account</h2>
+
+            <label for="fullname">Full Name</label>
+            <input type="text" id="fullname" placeholder="Full name" required>
+
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="email@example.com" required>
+
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Username" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Min 6 characters" required>
+
+            <button type="submit">Register Now</button>
+
+            <p style="text-align: center; margin-top: 15px;">
+                Already have an account? <a href="login.html" style="color: red; text-decoration: none;">Login here</a>
+            </p>
+        </form>
+
+        <p id="message"></p>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 Junkman AutoParts</p>
+            <p class="footer-address">
+                <i class="fa fa-map-marker"></i> 123 Drift Circuit Blvd, Kingston, Jamaica
+            </p>
+            <div class="social-icons">
+                <a href="#"><i class="fa fa-facebook"></i></a>
+                <a href="#"><i class="fa fa-instagram"></i></a>
+                <a href="#"><i class="fa fa-twitter"></i></a>
+                <a href="#"><i class="fa fa-youtube-play"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById("registerForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            // Force username to lowercase for consistency
+            const username = document.getElementById("username").value.trim().toLowerCase();
+            const messageDiv = document.getElementById("message");
+
+            // Check if user already exists
+            if (localStorage.getItem(username)) {
+                messageDiv.style.color = "orange";
+                messageDiv.innerText = "Username already exists!";
+                return;
+            }
+
+            const user = {
+                fullname: document.getElementById("fullname").value.trim(),
+                dob: document.getElementById("dob").value,
+                email: document.getElementById("email").value.trim(),
+                username: username,
+                password: document.getElementById("password").value.trim()
+            };
+
+            // Save to LocalStorage
+            localStorage.setItem(username, JSON.stringify(user));
+
+            messageDiv.style.color = "lime";
+            messageDiv.innerText = "Registration successful! Redirecting to Login...";
+
+            setTimeout(() => {
+                window.location.href = "login.html";
+            }, 2000);
+        });
+    </script>
+
+</body>
+</html>
